@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    padding: 5px;
+    border-radius: 5px;
+}
+.container {
+    display: grid;
+    height: 100vh;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 0.2fr 1.5fr 1.2fr 0.8fr;
+    grid-template-areas:
+        "nav nav nav nav"
+        "main main main sidebar"
+        "content1 content2 content3 sidebar"
+        "footer footer footer footer";
+    grid-gap: 0.2rem;
+    font-weight: 800;
+    text-align: center;
+    font-size: 100px;
+}
+
+nav {
+    background: #ff0000;
+    grid-area: nav;
+}
+
+main {
+    background: #008cff;
+    grid-area: main;
+}
+
+#sidebar {
+    background: #ff0077;
+    grid-area: sidebar;
+}
+
+#content1 {
+    background: #ff0000;
+    grid-area: content1;
+}
+
+#content2 {
+    background: #80ff00;
+    grid-area: content2;
+}
+
+#content3 {
+    background: #0000fb;
+    grid-area: content3;
+}
+
+footer {
+    background: #7700ff;
+    grid-area: footer;
+}
+
+@media only screen and (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 0.4fr 0.4fr 2.2fr 1.2fr 1.2fr 0.8fr;
+        grid-template-areas:
+            "nav nav"
+            "sidebar sidebar"
+            "main main"
+            "content1 content2"
+            "content3 content3"
+            "footer footer";
+    }
+    
+    nav, #sidebar, main, #content1, #content2, #content3, footer {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>INDICE</nav>
+        <main>A</main>
+        <div id="sidebar">E</div>
+        <div id="content1">B</div>
+        <div id="content2">C</div>
+        <div id="content3">D</div>
+       
+    </div>
+</body>
+</html>
